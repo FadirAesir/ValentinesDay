@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ffe0e9,#ffb3c6);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .card{
+      background:#fff;
+      padding:34px 28px;
+      border-radius:22px;
+      width:92%;
+      max-width:420px;
+      text-align:center;
+      box-shadow:0 24px 50px rgba(0,0,0,.18);
+    }
+
+    h1{
+      margin:0 0 12px;
+      font-size:24px;
+    }
+
+    p{
+      margin:0 0 22px;
+      font-size:17px;
+      color:#444;
+      line-height:1.6;
+    }
+
+    .buttons{
+      position:relative;
+      height:100px;
+    }
+
+    button{
+      padding:12px 22px;
+      border:none;
+      border-radius:999px;
+      font-size:16px;
+      cursor:pointer;
+      position:absolute;
+      transition:.15s ease;
+    }
+
+    #yes{
+      background:#ff4d6d;
+      color:white;
+      left:50%;
+      top:10px;
+      transform:translateX(-50%);
+      box-shadow:0 10px 25px rgba(255,77,109,.4);
+    }
+
+    #no{
+      background:#f3f3f3;
+      color:#444;
+      left:50%;
+      top:55px;
+      transform:translateX(-50%);
+      box-shadow:0 8px 18px rgba(0,0,0,.12);
+    }
+
+    .result{
+      margin-top:22px;
+      font-size:18px;
+      font-weight:600;
+      min-height:28px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>💖 Rubi</h1>
+
+  <p id="question">
+    Aquí está tu <strong>Conqueror of your Body</strong> 😌🔥<br>
+    <span style="font-weight:600">mi reina</span>,<br>
+    ¿quieres ser mi Valentine? 💞
+  </p>
+
+  <div class="buttons" id="area">
+    <button id="yes">Sí 💖</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const result = document.getElementById("result");
+  const question = document.getElementById("question");
+  const area = document.getElementById("area");
+
+  let step = 1;
+
+  function rand(min, max){
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function moveNo(){
+    const a = area.getBoundingClientRect();
+    const b = no.getBoundingClientRect();
+
+    const x = rand(0, a.width - b.width);
+    const y = rand(0, a.height - b.height);
+
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+    no.style.transform = "none";
+  }
+
+  no.addEventListener("mouseenter", moveNo);
+  no.addEventListener("touchstart", (e)=>{
+    e.preventDefault();
+    moveNo();
+  });
+
+  yes.addEventListener("click", ()=>{
+    if(step === 1){
+      question.textContent = "¿Estás segura? 🥺💗";
+      yes.textContent = "Muy segura 💞";
+      step = 2;
+    } else {
+      question.textContent = "¡¡Yaaay!! 🥰💖";
+      result.textContent = "Mi reina & Conqueror of your Body — para siempre ❤️";
+      yes.disabled = true;
+      no.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>
+
